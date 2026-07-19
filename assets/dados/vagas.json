@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "empresa": "TechCorp",
+    "cargo": "Desenvolvedor Front-End Júnior",
+    "requisitos": ["HTML", "CSS", "JavaScript"],
+    "salario": 4000,
+    "modalidade": "Remoto",
+    "senioridade": "Júnior"
+  },
+  {
+    "id": 2,
+    "empresa": "DevSoft",
+    "cargo": "Engenheiro de Software Front-End",
+    "requisitos": ["HTML", "CSS", "JavaScript", "React", "Git"],
+    "salario": 6000,
+    "modalidade": "Híbrido",
+    "senioridade": "Pleno"
+  },
+  {
+    "id": 3,
+    "empresa": "InovaLabs",
+    "cargo": "Front-End Developer Specialist",
+    "requisitos": ["HTML", "CSS", "JavaScript", "React", "Tailwind", "TypeScript"],
+    "salario": 9000,
+    "modalidade": "Remoto",
+    "senioridade": "Sênior"
+  },
+  {
+    "id": 4,
+    "empresa": "GitBrain Solutions",
+    "cargo": "Estagiário Web",
+    "requisitos": ["HTML", "CSS"],
+    "salario": 2000,
+    "modalidade": "Presencial",
+    "senioridade": "Estágio"
+  }
+]

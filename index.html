@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitBrain - Match de Vagas Front-End</title>
+  <meta name="description" content="Encontre as melhores vagas de Front-End alinhadas com as suas habilidades técnicas e impulsione seu aprendizado com recomendações da GitBrain.">
+  <link rel="stylesheet" href="./assets/styles/index.style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <!-- Imagem informativa com alt descritivo -->
+      <img src="./assets/img/logo.svg" alt="Logotipo GitBrain" class="logo">
+      <h1>GitBrain</h1>
+    </div>
+  </header>
+
+  <main>
+    <section class="form-section" aria-labelledby="form-title">
+      <h2 id="form-title">Seu Perfil Profissional</h2>
+      <form id="perfil-form" novalidate>
+        <div class="form-group">
+          <label for="nome">Nome Completo:</label>
+          <input type="text" id="nome" name="nome" required placeholder="Ex: Ana Silva">
+          <span class="error-message" id="erro-nome" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="area">Área de Atuação:</label>
+          <select id="area" name="area" required>
+            <option value="">Selecione...</option>
+            <option value="Front-End">Front-End</option>
+            <option value="Full-Stack">Full-Stack</option>
+          </select>
+          <span class="error-message" id="erro-area" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="habilidades">Habilidades (separadas por vírgula):</label>
+          <input type="text" id="habilidades" name="habilidades" required placeholder="Ex: HTML, CSS, JavaScript, React">
+          <span class="error-message" id="erro-habilidades" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="experiencia">Tempo de Experiência (meses):</label>
+          <input type="number" id="experiencia" name="experiencia" min="0" required placeholder="Ex: 12">
+          <span class="error-message" id="erro-experiencia" aria-live="polite"></span>
+        </div>
+
+        <button type="submit">Analisar Compatibilidade</button>
+      </form>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-title">
+      <h2 id="results-title">Vagas Disponíveis</h2>
+      
+      <!-- Status da requisição / feedbacks via aria-live -->
+      <div id="status-container" aria-live="assertive"></div>
+      
+      <div id="destaque-container"></div>
+      <div id="vagas-container" class="vagas-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 GitBrain Recrutamento LTDA. Desenvolvido com foco em acessibilidade e performance.</p>
+  </footer>
+
+  <script type="module" src="./assets/scripts/main.js"></script>
+</body>
+</html>

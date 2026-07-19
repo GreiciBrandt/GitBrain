@@ -1,0 +1,200 @@
+/* Layout Responsivo Mobile-First (Base) */
+:root {
+  --primary-color: #0d1117;
+  --accent-color: #58a6ff;
+  --bg-color: #161b22;
+  --card-bg: #21262d;
+  --text-color: #c9d1d9;
+  --border-color: #30363d;
+  --success: #238636;
+  --warning: #9e6a03;
+  --danger: #da3637;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  padding: 1rem;
+}
+
+header {
+  background-color: var(--primary-color);
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+}
+
+.header-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo {
+  width: 150px;
+  height: 150px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: var(--accent-color);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-section, .results-section {
+  background-color: var(--primary-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+h2 {
+  margin-bottom: 1.2rem;
+  font-size: 1.4rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.3rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--accent-color);
+}
+
+button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--success);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background-color: #2ea44f;
+}
+
+.error-message {
+  color: var(--danger);
+  font-size: 0.85rem;
+  display: block;
+  margin-top: 0.2rem;
+}
+
+/* Flexbox para os cards de vaga */
+.vagas-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.vaga-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.2rem;
+  flex: 1 1 100%; /* Mobile first ocupa 100% */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.vaga-card.status-alta { border-left: 5px solid var(--success); }
+.vaga-card.status-média { border-left: 5px solid var(--warning); }
+.vaga-card.status-baixa { border-left: 5px solid var(--danger); }
+
+.match-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  background-color: var(--primary-color);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  width: max-content;
+}
+
+.destaque-box {
+  background: linear-gradient(135deg, #1f293d, #0d1117);
+  border: 2px solid var(--accent-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.text-danger { color: #f85149; }
+
+.status-msg {
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+.msg-info { background-color: #11253e; color: var(--accent-color); }
+.msg-erro { background-color: #3c1e1e; color: #f85149; }
+.msg-vazio { background-color: #2c2112; color: var(--warning); }
+
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+/* Media Query para telas maiores (Desktop) */
+@media (min-width: 768px) {
+  body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  
+  main {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Layout em colunas paralelas para visualização estendida */
+    gap: 2rem;
+  }
+
+  .vaga-card {
+    flex: 1 1 calc(50% - 1.5rem); /* Dois cards por linha no desktop */
+  }
+}
